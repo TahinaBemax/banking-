@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+    .h1 {
+        @apply uppercase text-2xl font-bold text-center text-white
+    }
+    .center {
+        @apply flex justify-center items-center
+    }
+
+    .btn-primary {
+        @apply bg-primary rounded-full p-4 center text-white my-3
+    }
+    
+    .btn-primary-outline {
+        @apply bg-white border-primary rounded-full p-4 center text-white my-3
+    }
+
+    .input-base {
+        @apply border border-gray-400 rounded-lg p-3 my-3 text-base
+    }
+
+    .title {
+        @apply uppercase text-4xl font-bold my-4
+    }
+
+    .sub-title {
+        @apply uppercase text-xl font-semibold my-2 text-secondary text-center
+    }
+}
