@@ -1,5 +1,7 @@
+
 export const TITLE_MAP: Record<string, string> = {
   index: "",
   account: "Account",
-  addCard: "Add Card"
+  addCard: "Add Card",
+  transaction: "Transaction",
 };

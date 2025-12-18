@@ -17,6 +17,30 @@ export default function DrawerLayout() {
               title: "Home",
             }}
             />
+
+          <Drawer.Screen
+            name="account"
+            options={{
+              drawerLabel: "Account",
+              title: "Account",
+            }}
+            />
+
+          <Drawer.Screen
+            name="addCard"
+            options={{
+              drawerLabel: "Add Card",
+              title: "Add Card",
+            }}
+            />
+
+          <Drawer.Screen
+            name="transaction/index"
+            options={{
+              drawerLabel: "QR Code",
+              title: "QR Code",
+            }}
+          />
         </Drawer>
     </SafeAreaView>
   );

@@ -28,7 +28,7 @@ export default function Header() {
         <MaterialIcons name="menu" size={30} color="white" />
       </Pressable>
 
-      <Text className="h1">{title}</Text>
+      <Text className="h1" style={{letterSpacing: 1.5}}>{title}</Text>
       
       <Pressable onPress={navigation.goBack} className={"absolute left-16 "}>
         <MaterialIcons name="chevron-left" size={30} color="white" />
