@@ -41,6 +41,14 @@ export default function DrawerLayout() {
               title: "QR Code",
             }}
           />
+
+          <Drawer.Screen
+            name="transaction/transfert"
+            options={{
+              drawerLabel: "Transfert",
+              title: "Transfert",
+            }}
+          />
         </Drawer>
     </SafeAreaView>
   );

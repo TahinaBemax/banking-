@@ -1,6 +1,6 @@
 import { Text } from "react-native";
 
-export function FormLabel({ children, isUppercase }) {
+export function FormLabel({ children, isUppercase=true }) {
   function uppercase() {
     return isUppercase ? "uppercase" : "";
   };

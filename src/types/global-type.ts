@@ -19,3 +19,11 @@ export type FormFieldTypeProps<T extends FieldValues> = {
   isLabelUppercase?: boolean;
   containerClassName?: string;
 } & TextInputProps;
+
+
+export type TransfertType = {
+  from_bank_account: string;
+  to_bank_account: string;
+  amount: number;
+  messages?: string;
+}
