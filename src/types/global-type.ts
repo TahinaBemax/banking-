@@ -1,0 +1,21 @@
+import { FieldValues } from "react-hook-form";
+import { TextInputProps } from "react-native";
+
+export type FormSelectTypeProps = {
+  control: any;
+  name: string;
+  label?: string;
+  rules?: any;
+  isLabelUppercase?: boolean;
+  containerClassName?: string;
+  options: any;
+};
+
+export type FormFieldTypeProps<T extends FieldValues> = {
+  control: any;
+  name: string;
+  label?: string;
+  rules?: any;
+  isLabelUppercase?: boolean;
+  containerClassName?: string;
+} & TextInputProps;

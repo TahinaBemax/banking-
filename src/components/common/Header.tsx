@@ -1,16 +1,18 @@
+import { TITLE_MAP } from "@/src/constants/constant";
 import { MaterialIcons } from "@expo/vector-icons";
 import { DrawerActions } from "@react-navigation/native";
-import { useNavigation, useRouter } from "expo-router";
+import { useNavigation, useRouter, useSegments } from "expo-router";
 import React from "react";
 import { Pressable, Text, View } from "react-native";
 
-interface HeaderProps {
-  title: string;
-}
 
-export const Header: React.FC<HeaderProps> = ({ title }) => {
+export default function Header() {
   const navigation = useNavigation();
   const router = useRouter();
+  const segments = useSegments();
+
+  const route = segments[segments.length - 1] ?? "index";
+  const title = TITLE_MAP[route] ?? "";
 
   const openDrawer = () => {
     navigation.dispatch(DrawerActions.openDrawer());
@@ -21,14 +23,14 @@ export const Header: React.FC<HeaderProps> = ({ title }) => {
   }
 
   return (
-    <View className="bg-primary py-2 px-4 h-[50px] justify-between items-center flex-row relative">
+    <View className="bg-primary py-3 px-4 h-[50px] justify-between items-center flex-row fixed-top">
       <Pressable onPress={openDrawer}>
         <MaterialIcons name="menu" size={30} color="white" />
       </Pressable>
 
       <Text className="h1">{title}</Text>
-
-      <Pressable onPress={navigation.goBack} className="absolute left-16">
+      
+      <Pressable onPress={navigation.goBack} className={"absolute left-16 "}>
         <MaterialIcons name="chevron-left" size={30} color="white" />
       </Pressable>
 

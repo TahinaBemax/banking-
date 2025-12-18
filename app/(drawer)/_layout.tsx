@@ -1,17 +1,23 @@
 import { Drawer } from "expo-router/drawer";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function DrawerLayout() {
   return (
-    <Drawer screenOptions={{ headerShown: false }}>
-      <Drawer.Screen
-        name="index"
-        options={{ title: "Home",  }}
-      />
-      <Drawer.Screen name="account" options={{ title: "Account" }} />
-      {/* <Drawer.Screen name="add-card" options={{ title: "Add Card" }} />
-      <Drawer.Screen name="transaction" options={{ title: "Transaction" }} />
-      <Drawer.Screen name="exchange" options={{ title: "Exchange" }} />
-      <Drawer.Screen name="payment" options={{ title: "Payment" }} /> */}
-    </Drawer>
+    <SafeAreaView className="flex-1">
+        <Drawer 
+          screenOptions={{ 
+            headerShown: false,
+            drawerType: "front",
+          }}
+        >
+          <Drawer.Screen
+            name="index"
+            options={{
+              drawerLabel: "Home",
+              title: "Home",
+            }}
+            />
+        </Drawer>
+    </SafeAreaView>
   );
 }
