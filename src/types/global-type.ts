@@ -1,5 +1,6 @@
+import { ReactNode } from "react";
 import { FieldValues } from "react-hook-form";
-import { TextInputProps } from "react-native";
+import { PressableProps, TextInputProps } from "react-native";
 
 export type FormSelectTypeProps = {
   control: any;
@@ -19,6 +20,12 @@ export type FormFieldTypeProps<T extends FieldValues> = {
   isLabelUppercase?: boolean;
   containerClassName?: string;
 } & TextInputProps;
+
+export type PressableButtonTypeProps<T extends FieldValues> = {
+  children: ReactNode;
+  pressableClassName?: string; 
+  textClassName?: string;
+} & PressableProps;
 
 
 export type TransfertType = {
