@@ -9,30 +9,56 @@ import { useForm } from "react-hook-form";
 import { Text, View } from "react-native";
 
 export default function ExchangeScreen() {
-  const keyboards = ['1', '2', '3', '4', '5', '6', '7', '8', '9', ".", '0', 'Del'];
+  const keyboards = [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    ".",
+    "0",
+    "Del",
+  ];
   const devises = [
-    { label: "$", value: 1 },
-    { label: "£", value: 2 },
+    { label: "Dollars", value: 0 },
+    { label: "Euro", value: 1 },
   ];
 
-  const [amount, setAmount] = useState('0');
-  const [convertedAmount, setConvertedAmount] = useState('0');
-  const { control } = useForm<ExchangeType>();
+  const [amount, setAmount] = useState("0");
+  const [convertedAmount, setConvertedAmount] = useState("0");
+  const { control, watch } = useForm<ExchangeType>();
 
-   function showResult(input: string){
-    let temp = amount;
+  const originDevise = watch("origin_devise");
+  const targetDevise = watch("target_devise");
 
-    if(amount === '0' && input !== '.' && input !== 'Del') {
-        temp = input;
-    } 
-    else if(input === 'Del') {
-        temp = temp.length === 1 ? '0' : temp.slice(0, temp.length - 1);
-    } 
-    else {
-        temp += input;
+  function showResult(input: string) {
+    let newAmount = amount;
+    const cours = [1.12, 0.9];
+
+    if (amount === "0" && input !== "." && input !== "Del") {
+      newAmount = input;
+    } else if (input === "Del") {
+      newAmount = newAmount.length === 1 ? "0" : newAmount.slice(0, newAmount.length - 1);
+    } else {
+      newAmount += input;
     }
-    setAmount(temp);
-    
+    setAmount(newAmount);
+
+    if (originDevise !== targetDevise)  {
+      const result = parseFloat(newAmount) * cours[targetDevise];
+      setConvertedAmount(result.toFixed(2));
+    } else {
+      setConvertedAmount(newAmount);
+    }
+
+  }
+
+  function handleKeyboardPress(input: string) {
+    showResult(input); // Call the submit function after updating the amount
   }
 
   return (
@@ -61,17 +87,14 @@ export default function ExchangeScreen() {
           >
             {convertedAmount}
           </ExchangeField>
-
         </FormContainer>
 
         <View className="flex-1 flex-row flex-wrap justify-between gap-3">
-          {
-            keyboards.map((n, i) => (
-                <ExchangeKeyboard key={i} onPress={() => showResult(n)}>
-                    {n}
-                </ExchangeKeyboard>
-            ))
-          }
+          {keyboards.map((n, i) => (
+            <ExchangeKeyboard key={i} onPress={() => handleKeyboardPress(n)}>
+              {n}
+            </ExchangeKeyboard>
+          ))}
         </View>
       </View>
     </View>

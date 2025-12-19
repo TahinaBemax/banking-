@@ -11,13 +11,13 @@ export const TITLE_MAP: Record<string, string> = {
 };
 
 export const drawerScreenList = [
-  {name: "index", title: "Home", drawerlabel: "Home"},
-  {name: "account", title: "Account", drawerlabel: "Account"},
-  {name: "payment", title: "Payment", drawerlabel: "Payment"},
-  {name: "addCard", title: "Add Card", drawerlabel: "Add Card"},
-  {name: "exchange", title: "Exchange", drawerlabel: "Exchange"},
-  {name: "transaction/transfert", title: "Transfert", drawerlabel: "Transfert"},
-  {name: "transaction/history", title: "History", drawerlabel: "History"},
-  {name: "transaction/index", title: "QR Code", drawerlabel: "QR Code"},
+  {name: "index", title: "Home", drawerlabel: "Home", iconName: "home"},
+  {name: "account", title: "Account", drawerlabel: "Account", iconName: "bank"},
+  {name: "payment", title: "Payment", drawerlabel: "Payment", iconName: "credit-card-alt"},
+  {name: "addCard", title: "Add Card", drawerlabel: "Add Card", iconName: "plus-square-o"},
+  {name: "exchange", title: "Exchange", drawerlabel: "Exchange", iconName: "exchange"},
+  {name: "transaction/transfert", title: "Transfert", drawerlabel: "Transfert", iconName: "send-o"},
+  {name: "transaction/history", title: "History", drawerlabel: "History", iconName: "history"},
+  {name: "transaction/index", title: "QR Code", drawerlabel: "QR Code", iconName: "qrcode"},
 ]
 

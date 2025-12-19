@@ -36,8 +36,6 @@ export type TransfertType = {
 }
 
 export type ExchangeType = {
-  amount: number;
-  origin_devise: string;
-  target_devise: string;
-  resultat: number;
+  origin_devise: number;
+  target_devise: number;
 }
