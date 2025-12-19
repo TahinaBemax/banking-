@@ -1,3 +1,4 @@
+import CustomDrawerContent from "@/src/components/common/CustomDrawer";
 import { drawerScreenList } from "@/src/constants/constant";
 import { FontAwesome } from "@expo/vector-icons";
 import { Drawer } from "expo-router/drawer";
@@ -8,11 +9,12 @@ export default function DrawerLayout() {
   return (
     <SafeAreaView className="flex-1">
       <Drawer
+        drawerContent={(props) => <CustomDrawerContent {...props} />}
         screenOptions={{
           headerShown: false,
           drawerType: "front",
-          drawerContentContainerStyle: {...style.container},
         }}
+
       >
         {drawerScreenList.map((screen, i) => (
           <Drawer.Screen

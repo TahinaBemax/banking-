@@ -6,12 +6,19 @@ import Header from "@/src/components/common/Header";
 import { getDays, getExpireYears, getMonths } from "@/src/helpers/helper";
 import { Card } from "@/src/types/account-formData";
 import { FontAwesome } from "@expo/vector-icons";
+import { useFocusEffect } from "expo-router";
+import { useCallback } from "react";
 import { useForm } from "react-hook-form";
 import { View } from "react-native";
 import { ScrollView, Text } from "react-native-gesture-handler";
 
 export default function AddCardScreen() {
-  const { control, handleSubmit } = useForm<Card>();
+  const { control, handleSubmit, reset } = useForm<Card>();
+  useFocusEffect(
+    useCallback(() => {
+      reset();
+    }, [reset])
+  );
   const onSubmit = (data: Card) => {
     console.log("Form submitted:", data);
   };
@@ -35,8 +42,8 @@ export default function AddCardScreen() {
             rules={{ required: "Name is required" }}
             isLabelUppercase={true}
             placeholder="Tahina Bemax"
-            containerClassName={''}
-            />
+            containerClassName={""}
+          />
 
           <FormField
             control={control}
@@ -45,10 +52,10 @@ export default function AddCardScreen() {
             rules={{ required: "Card Number is required" }}
             isLabelUppercase={true}
             placeholder="00 123 456"
-            containerClassName={''}
-            />
+            containerClassName={""}
+          />
 
-        {/* DROPDOWN */}
+          {/* DROPDOWN */}
           <FormLabel isUppercase={true}>Expired Date</FormLabel>
           <View className="flex-row w-full gap-3">
             <FormSelect
@@ -82,8 +89,8 @@ export default function AddCardScreen() {
             rules={{ required: "Password is required" }}
             isLabelUppercase={true}
             placeholder="********"
-            containerClassName={''}
-            />
+            containerClassName={""}
+          />
 
           <FormField
             control={control}
@@ -93,7 +100,7 @@ export default function AddCardScreen() {
             isLabelUppercase={true}
             keyboardType="phone-pad"
             placeholder="+261 00 12 345 67"
-            containerClassName={''}
+            containerClassName={""}
           />
 
           <Text className="text-gray-400 text-center">
@@ -104,7 +111,8 @@ export default function AddCardScreen() {
 
           <Text className="text-gray-400 my-2 text-center">
             <Text className="text-red-500">* </Text>
-            Accusamus nobis fugiat? Alias praesentium debitis modi ipsa sed expedita.
+            Accusamus nobis fugiat? Alias praesentium debitis modi ipsa sed
+            expedita.
           </Text>
 
           <Button className="bg-primary" onPress={handleSubmit(onSubmit)}>

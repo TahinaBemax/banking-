@@ -31,7 +31,7 @@ export default function Header({children}: {children?: ReactNode}) {
 
         <Text className="h1" style={{letterSpacing: 1.5}}>{title}</Text>
         
-        <Pressable onPress={navigation.goBack} className={"absolute left-16 "}>
+        <Pressable onPress={navigation.goBack} className={`absolute left-16 ${!title ? 'hidden' : ''}`}>
           <MaterialIcons name="chevron-left" size={30} color="white" />
         </Pressable>
 

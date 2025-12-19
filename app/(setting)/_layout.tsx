@@ -3,8 +3,8 @@ import 'react-native-gesture-handler';
 
 export default function RootLayout() {
   return (
-    <Stack>
-      <Stack.Screen name="settings" options={{ headerShown: false }} />
-    </Stack>
+      <Stack>
+        <Stack.Screen name="settings" options={{ headerShown: false }} />
+      </Stack>
   );
 }

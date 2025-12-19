@@ -6,17 +6,30 @@ import { FormLabel } from "@/src/components/common/form/FormLabel";
 import FormSelect from "@/src/components/common/form/FormSelect";
 import Header from "@/src/components/common/Header";
 import { TransfertType } from "@/src/types/global-type";
-import { FontAwesome } from "@expo/vector-icons";
+import { useFocusEffect, useNavigation } from "expo-router";
+import { useCallback } from "react";
 import { useForm } from "react-hook-form";
-import { View, Text } from "react-native";
+import { Text, View } from "react-native";
 
 export default function TransfertScreen(){
-    const {control, handleSubmit} = useForm<TransfertType>();
+    const {control, handleSubmit, reset} = useForm<TransfertType>();
+    const navigation = useNavigation();
+    useFocusEffect(
+        useCallback(() => {
+            reset();
+        }, [reset])
+    );
 
+    async function handleCancel(){
+        reset();
+        navigation.goBack();
+    }
     function onSubmit(data: TransfertType) {
         console.log(data);
+        reset();
         alert("Send Successfully")
     }
+
     return (
         <View className="flex-1">
             <Header />
@@ -58,8 +71,9 @@ export default function TransfertScreen(){
                             rules={{ required: "Devise is required" }}
                             control={control}
                             name="devise"
-                            containerClassName="w-[80px]"
+                            containerClassName="w-[120px]"
                             options={[
+                                {label: "Choose...", value: ""},
                                 {label: "$", value: "$"},
                                 {label: "£", value: "£"}
                             ]}
@@ -84,7 +98,7 @@ export default function TransfertScreen(){
                 <View className="center flex-row gap-4">
                     <Button className={"bg-primary text-white flex-1"} onPress={handleSubmit(onSubmit)}>Send</Button>
                     <Text>Or</Text>
-                    <Button className={"bg-gray-200 flex-1 border-primary"} textClassName="text-primary">Cancel</Button>
+                    <Button className={"bg-gray-200 flex-1 border-primary"} onPress={handleCancel} textClassName="text-primary">Cancel</Button>
                 </View>
             </FormContainer>
         </View>

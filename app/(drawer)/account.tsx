@@ -6,17 +6,20 @@ import { AccountFormData } from "@/src/types/account-formData";
 import { FormField } from "@/src/components/common/form/FormField";
 import Button from "@/src/components/common/Button";
 import { ScrollView } from "react-native-gesture-handler";
+import { useFocusEffect } from "expo-router";
+import { useCallback } from "react";
 
 export default function AccountScreen() {
-  const {
-    control,
-    handleSubmit,
-  } = useForm<AccountFormData>();
+  const { control, handleSubmit, reset } = useForm<AccountFormData>();
+  useFocusEffect(
+    useCallback(() => {
+      reset();
+    }, [reset])
+  );
 
   const onSubmit = (data: AccountFormData) => {
     console.log("Form submitted:", data);
   };
-
 
   return (
     <ScrollView>
@@ -50,12 +53,12 @@ export default function AccountScreen() {
             control={control}
             name={"email"}
             label={"Email"}
-            rules={{ 
+            rules={{
               required: "Email is required",
               pattern: {
                 value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                message: "Invalid email address"
-              }
+                message: "Invalid email address",
+              },
             }}
             placeholder="your.mail@gmail.com"
             keyboardType="email-address"
@@ -80,11 +83,13 @@ export default function AccountScreen() {
 
           <Text className="text-gray-400 text-center">
             <Text className="text-red-500">* </Text>
-            Lorem ipsum dolor sit a
-            met consectetur adipisicing elit. Mollitia nesciunt
+            Lorem ipsum dolor sit a met consectetur adipisicing elit. Mollitia
+            nesciunt
           </Text>
 
-          <Button className="bg-primary" onPress={handleSubmit(onSubmit)}>Save Changes</Button>
+          <Button className="bg-primary" onPress={handleSubmit(onSubmit)}>
+            Save Changes
+          </Button>
         </View>
       </View>
     </ScrollView>

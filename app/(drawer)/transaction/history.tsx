@@ -10,6 +10,24 @@ import { ScrollView } from "react-native-gesture-handler";
 export default function HistoryScreen(){
     const [currentPage, setCurrentPage] = useState(1);
 
+    function precedent() {
+        let current = currentPage;
+
+        if(current > 1){
+            current--;
+            setCurrentPage(current);
+        }
+    }
+
+    const next = () => {
+        let current = currentPage;
+
+        if(current < transactions.length){
+            current++;
+            setCurrentPage(current);
+        }
+    }
+
     function getPagination(max: number){
         const paginations = [];
         for (let i = 1; i <= max; i++) {
@@ -57,14 +75,15 @@ export default function HistoryScreen(){
                 showsHorizontalScrollIndicator={false} 
                 contentContainerClassName="w-full center flex-row align-bottom gap-4"
             >
-                <TouchableOpacity>
-                    <FontAwesome name="chevron-left" size={15} color={"black"} />
+                <TouchableOpacity onPress={precedent}>
+                    <FontAwesome name="chevron-left" size={18} color={"black"} />
                 </TouchableOpacity>
+                
                 <View className="flex-row center gap-3">
-                    {getPagination(5)}
+                    {getPagination(transactions.length)}
                 </View>
-                <TouchableOpacity>
-                    <FontAwesome name="chevron-right" size={15} color={"black"} />
+                <TouchableOpacity onPress={next}>
+                    <FontAwesome name="chevron-right" size={18} color={"black"} />
                 </TouchableOpacity>
             </ScrollView>
         </View>
