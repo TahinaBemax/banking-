@@ -1,4 +1,5 @@
 import Button from "@/src/components/common/Button";
+import ExchangeIcon from "@/src/components/common/exchange-icon";
 import FormContainer from "@/src/components/common/form/FormContainer";
 import { FormField } from "@/src/components/common/form/FormField";
 import { FormLabel } from "@/src/components/common/form/FormLabel";
@@ -21,11 +22,7 @@ export default function TransfertScreen(){
             <Header />
 
             {/* icon */}
-            <View className="flex-row h-1/4 bg-white m-4 rounded-lg justify-center items-center gap-4">
-                <FontAwesome name="credit-card" size={50} color={"cyan"}/>
-                <FontAwesome name="exchange" size={50} color={"cyan"}/>
-                <FontAwesome name="credit-card" size={50} color={"cyan"}/>
-            </View>
+            <ExchangeIcon containerClassName="h-1/4 bg-white m-4 rounded-lg" />
 
             {/* Form */}
             <FormContainer className="m-4">
@@ -61,7 +58,7 @@ export default function TransfertScreen(){
                             rules={{ required: "Devise is required" }}
                             control={control}
                             name="devise"
-                            containerClassName="w-[5rem]"
+                            containerClassName="w-[80px]"
                             options={[
                                 {label: "$", value: "$"},
                                 {label: "£", value: "£"}

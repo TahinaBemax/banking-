@@ -2,36 +2,39 @@ import Header from "@/src/components/common/Header";
 import Transaction from "@/src/components/features/Transaction";
 import { transactions } from "@/src/data/transaction-data";
 import { MaterialIcons } from "@expo/vector-icons";
-import { Link } from "expo-router";
+import { Link, useRouter } from "expo-router";
 import { Text, TouchableOpacity, View } from "react-native";
 
 export default function Home() {
+  const router = useRouter();
+
   return (
     <View>
-      <Header/>
-      {/* ACCOUNT INFO */}
-      <View className="bg-primary center">
-        <MaterialIcons
-          name="supervised-user-circle"
-          size={150}
-          color={"white"}
-        />
-        <Text className="uppercase text-white text-2xl">Tahina Bemax</Text>
-        <Text className="text-gray-300 text-base">your.email@gmail.com</Text>
+      <Header>
+        <View className="center">
+          <MaterialIcons
+            name="supervised-user-circle"
+            size={150}
+            color={"white"}
+          />
+          <Text className="uppercase text-white text-2xl">Tahina Bemax</Text>
+          <Text className="text-gray-300 text-base">your.email@gmail.com</Text>
 
-        <View className="bg-white rounded-xl p-4 my-3 w-9/12">
-          <Text className="text-secondary uppercase text-center text-2xl font-semibold">
-            Balance
-          </Text>
-          <Text className="text-primary my-3 uppercase text-center text-5xl font-bold">
-            $4,180.20
-          </Text>
+          <View className="bg-white rounded-xl p-4 my-3 w-9/12">
+            <Text className="text-secondary uppercase text-center text-2xl font-semibold">
+              Balance
+            </Text>
+            <Text className="text-primary my-3 uppercase text-center text-5xl font-bold">
+              $4,180.20
+            </Text>
 
-          <TouchableOpacity className="bg-primary rounded-md p-2">
-            <Text className="text-white text-center uppercase">Transfert</Text>
-          </TouchableOpacity>
+            <TouchableOpacity className="bg-primary rounded-md p-2" onPress={() => {router.navigate('/transaction/transfert')}}>
+              <Text className="text-white text-center uppercase">Transfert</Text>
+            </TouchableOpacity>
+          </View>
         </View>
-      </View>
+       </Header> 
+      {/* ACCOUNT INFO */}
 
       {/* TRANSACTIONS HISTORY */}
       <View className="bg-white rounded-md m-4 shadow-slate-400">

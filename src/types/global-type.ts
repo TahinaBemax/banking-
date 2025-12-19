@@ -34,3 +34,10 @@ export type TransfertType = {
   amount: number;
   messages?: string;
 }
+
+export type ExchangeType = {
+  amount: number;
+  origin_devise: string;
+  target_devise: string;
+  resultat: number;
+}
