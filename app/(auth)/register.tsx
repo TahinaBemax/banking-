@@ -1,12 +1,28 @@
+import { FormField } from "@/src/components/common/form/FormField";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
 import { Checkbox } from 'expo-checkbox';
 import { Link } from "expo-router";
 import { useState } from "react";
-import { Text, TextInput, TouchableOpacity, View } from "react-native";
+import { useForm } from "react-hook-form";
+import { Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Register () {
     const [isChecked, setChecked] = useState(false);
+    const {control, handleSubmit, reset} = useForm();
+
+    function isDisbled() {
+        return isChecked ? 'btn-primary' : 'btn-disabled';
+    }
+    function onSubmit(data: any) {
+        reset();
+        alert("Created...")
+    }
+    
+    function cancel() {
+        reset();
+        setChecked(false);
+    }
 
     return (
         <SafeAreaView className="flex-1 h-screen">
@@ -25,10 +41,39 @@ export default function Register () {
             <View className="flex-1 center flex-col p-5">
                 <Text className="title text-primary">Registration</Text>
                 <View>
-                    <TextInput placeholder="Your Name" keyboardType="default" className="input-base"/>
-                    <TextInput placeholder="Bank Account" className="input-base"/>
-                    <TextInput placeholder="Email" keyboardType="email-address" className="input-base"/>
-                    <TextInput placeholder="Password" className="input-base"/>
+                    <FormField 
+                        name="name" 
+                        label="Name"
+                        control={control} 
+                        placeholder="Ex: Tahina Bemax" 
+                        keyboardType="default"
+                        rules={{ required: "Name is required" }}
+                        />
+                    <FormField 
+                        name="bank_account" 
+                        label="Bank Account"
+                        control={control} 
+                        placeholder="00 123" 
+                        keyboardType="default"
+                        rules={{ required: "Bank Account is required" }}
+                    />
+                    <FormField 
+                        label="Email"
+                        name="email" 
+                        control={control} 
+                        placeholder="your.email@exemple.com" 
+                        keyboardType="email-address"
+                        rules={{ required: "Email is required" }}
+                    />
+                    <FormField 
+                        name="password" 
+                        label="Password" 
+                        control={control} 
+                        placeholder="******" 
+                        keyboardType="email-address"
+                        rules={{ required: "Password is required" }}
+                    />
+
                     <Text className="text-gray-400">
                         <Text className="text-red-500 mr-1">* </Text>
                         Use 5 characters with a mix of letters, numbers & symbols
@@ -41,13 +86,15 @@ export default function Register () {
                 </View>
 
                 <View className="my-5 center flex-row justify-evenly gap-3 w-full">
-                    <TouchableOpacity className="btn-primary w-[150px]">
+                    <TouchableOpacity className={`${isDisbled()} w-[150px]`}
+                        onPress={handleSubmit(onSubmit)}
+                        disabled={!isChecked}>
                         <Text className="text-white">Sign Up</Text>
                     </TouchableOpacity>
 
                     <Text>Or</Text>
 
-                    <TouchableOpacity className="btn-primary-outline w-[150px]">
+                    <TouchableOpacity className="btn-primary-outline w-[150px]" onPress={cancel}>
                         <Text className="text-center">Cancel</Text>
                     </TouchableOpacity>
                 </View>

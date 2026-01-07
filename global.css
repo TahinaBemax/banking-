@@ -34,6 +34,10 @@
         @apply bg-primary rounded-full p-4 center text-white my-3
     }
     
+    .btn-disabled {
+        @apply bg-gray-400 rounded-full p-4 center text-white my-3
+    }
+    
     .btn-primary-outline {
         @apply bg-white border-primary rounded-full p-4 center text-white my-3
     }

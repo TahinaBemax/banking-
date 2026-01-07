@@ -64,7 +64,7 @@ export default function TransfertScreen(){
 
                 </View>
 
-                <View className="flex-row items-center justify-center gap-4">
+                <View className="flex-row items-end justify-center gap-2">
                     <View>
                         <FormLabel>Amount</FormLabel> 
                         <FormSelect 
@@ -79,7 +79,8 @@ export default function TransfertScreen(){
                             ]}
                         />
                     </View>
-                    <FormField 
+                    <FormField
+                        style={{height: 55}} 
                         rules={{ required: "Amour is required", numeric: "Amour is required" }}
                         control={control}
                         name="amount"

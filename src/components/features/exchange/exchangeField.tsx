@@ -18,7 +18,7 @@ export default function ExchangeField(exchangeProps: ExchangeFieldProps) {
         control={exchangeProps.control}
         options={exchangeProps.options}
       />
-      <Text className="border p-3 flex-1 border-gray-400 text-end text-primary rounded-md text-4xl">
+      <Text className="border p-[10px] flex-1 mt-[-6px] border-gray-400 text-end text-primary rounded-md text-4xl">
         {exchangeProps.children}
       </Text>
     </View>

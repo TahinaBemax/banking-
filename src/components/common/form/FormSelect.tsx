@@ -29,13 +29,13 @@ export default function FormSelect({
           )}
 
           <View
-            className={`border my-2 border-gray-400 rounded-md overflow-hidden 
+            className={`border my-2 rounded-md overflow-hidden 
                     ${fieldState.error ? "border-red-500" : "border-gray-300"} 
                 `}
           >
             <Picker selectedValue={value} onValueChange={onChange}>
               {options.map((opt) => (
-                <Picker.Item color="gray" 
+                <Picker.Item color="gray"
                   key={opt.value}
                   label={opt.label}
                   value={opt.value}
